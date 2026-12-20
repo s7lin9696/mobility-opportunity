@@ -1,10 +1,10 @@
-# Spatial Opportunity Modeling and Distributed Computation for Large-Scale Mobility Flow Estimation
+# Spatial Opportunity Modeling and Distributed Computation for Large-Scale Mobility Flow Estimation
 
 [中文](README.zh-CN.md)　 [Paper](paper/main.pdf) · [Methods](docs/method.md) · [Data](data/README.md) · [Code](src/) · [Figures](figures/README.md) · [Reproduction](docs/reproduce.md) · [Citation](#citation)
 
-Two destinations at the same distance from their respective origins can differ sharply in the number of alternatives closer to home. Given total flow from each origin to other tracts in its state, **SO-3** estimates where that flow goes by combining distance, destination rank and the facilities available at closer locations.
+Two trips of equal length can span very different sets of opportunities. Given the total flow from a census tract to other tracts in its state, **SO-3** estimates destination shares from distance, rank and the number of facilities closer to the origin.
 
-Across three US states, SO-3 improved the Common Part of Commuters (CPC) by **0.871 percentage points** over lightweight Deep Gravity on spatially held-out origins. The complete set of destinations also defines a unit of parallel work. Assigning whole origins to two CPU nodes let each node normalize probabilities locally, cutting median inference time from 6.564 to **5.515 s** relative to two processes on one node in a Texas stress test.
+Across three US states, SO-3 improved the Common Part of Commuters (CPC) by **0.871 percentage points** over lightweight Deep Gravity on spatially held-out origins. Each origin’s choice set fits on one worker, so normalization stays local. In a Texas stress test, median inference time fell from 6.564 s with two processes on one CPU node to **5.515 s** with one process on each of two nodes.
 
 ## Geography and choice sets
 
@@ -27,13 +27,13 @@ Only 2.80% of candidate pairs have positive published flow. We fit each state se
 
 ## Spatial opportunity model
 
-For each origin, only destinations strictly closer than the focal destination contribute to its rank and cumulative facility count. Tied destinations share the same prefix. Each expert combines these measures and log distance with a shared representation of population, facility counts and road length at both ends.
+For each origin, only destinations strictly closer than the focal destination contribute to its rank and cumulative facility count. Tied destinations share the same prefix. Each expert combines these measures and log distance with a shared representation of both endpoints. Tract attributes include 2010 population as a historical proxy, total road length and counts across five facility categories from OpenStreetMap.
 
 <p align="center">
   <a href="figures/figure2.pdf"><img src="figures/figure2.png" width="614" alt="The three experts normalize independently over destinations. A gate uses origin attributes and counts of nearby tracts and facilities to weight the three distributions."></a>
 </p>
 
-*Figure 2.* The gate depends on the origin and its 10 km neighborhood. Its three weights sum to one and apply to every destination in the row.
+*Figure 2.* The SO-3 gate depends on the origin and its 10 km neighborhood. Its three weights sum to one and apply to every destination in the row.
 
 ```math
 \widehat F_{ij}=O_i\sum_{e=1}^{3}\alpha_{ie}\,\frac{\exp(s_{ij}^{(e)})}{\sum_{k\in D_i}\exp(s_{ik}^{(e)})}
@@ -70,7 +70,7 @@ Of 2,886 held-out origins, 2,863 had positive outflow and entered the metrics. P
 | Score | 50.323% | 46.468% | 5.1346 |
 | **SO-3** | **50.577%** | **46.806%** | **5.1287** |
 
-Metrics are pooled across states before averaging three seeds for neural models. MFG is deterministic. Lightweight DG uses the study’s features and a smaller network than [Deep Gravity](https://doi.org/10.1038/s41467-021-26752-4). The paired gain over this baseline uses unrounded scores (95% interval **0.620–1.137** percentage points, 5,000 within-state block resamples). [State and seed estimates](results/scores.csv) · [Paired contrasts](results/contrasts.csv)
+Metrics are pooled across states before averaging three seeds for neural models. MFG is deterministic. Lightweight DG uses the study’s features and a smaller network than [Deep Gravity](https://doi.org/10.1038/s41467-021-26752-4). The gain of **0.871 percentage points** uses unrounded scores (95% interval 0.620–1.137, 5,000 paired block resamples within states). [State and seed estimates](results/scores.csv) · [Paired contrasts](results/contrasts.csv)
 
 ### Spatial heterogeneity
 
@@ -90,18 +90,18 @@ Two Matpool CPU nodes ran SO-3 with **seed 42** (held-out CPC 50.539% for this s
 
 | Workload | Pairs | D1 median | S1 / D1 | P2 / D1 |
 |:--|--:|--:|--:|--:|
-| Three-state validation | 6,604,963 | 1.386 s | 1.879× | 1.066× |
+| Validation, three states | 6,604,963 | 1.386 s | 1.879× | 1.066× |
 | Texas stress | 27,588,756 | 5.515 s | 1.992× | 1.219× |
 
 Speedups are medians of eight paired ratios. The stress workload uses real tract geography and synthetic outflow of 100 per origin. At fixed process layouts, reusing sorts and projections sped up direct computation by 1.152× on one node (S0 / S1) and 1.179× on two (D0 / D1).
 
-Relative to P2, the 95% interval was 1.185–1.225× for Texas and included parity for both small validation subsets.
+Relative to P2, the 95% interval was 1.185–1.225× for the statewide stress test and included parity for both small validation subsets.
 
 <p align="center">
   <a href="figures/figure5.pdf"><img src="figures/figure5.png" width="826" alt="Throughput across four workloads and paired speedups of D1 over three one-node configurations, with host-stratified 95 percent intervals."></a>
 </p>
 
-*Figure 5.* The first two workloads contain 32 and 256 Texas validation origins. D1 differed from the single-machine reference by at most $3.45\times10^{-15}$ in pair probabilities across all four workloads. [Trials](results/times.csv) · [Intervals](results/effects.csv) · [Numerical agreement](tables/table4.csv)
+*Figure 5.* The first two workloads contain 32 and 256 Texas validation origins. The intervals preserve pairing within host strata. D1 differed from the single-machine reference by at most $3.45\times10^{-15}$ in pair probabilities across all four workloads. [Trials](results/times.csv) · [Intervals](results/effects.csv) · [Numerical agreement](tables/table4.csv)
 
 ## Research materials
 
