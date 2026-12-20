@@ -1,4 +1,4 @@
-# 大规模人口流动估计中的空间机会建模与分布式计算
+# 大规模人口流动估计中的<br>空间机会建模与分布式计算
 
 [English](README.md)　 [论文](paper/main.pdf) · [方法](docs/method.md) · [数据](data/README.md) · [代码](src/) · [图件](figures/README.md) · [复现](docs/reproduce.md) · [引用](#引用)
 
