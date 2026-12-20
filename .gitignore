@@ -1,0 +1,19 @@
+# Local inputs, predictions, manifests and session files
+/runs/
+/data/canonical/
+/data/raw/
+*.npz
+*.npy
+*.pt
+*.pth
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.~*
+~$*
+*.pyc
+*.log
+*.aux
+*.xdv

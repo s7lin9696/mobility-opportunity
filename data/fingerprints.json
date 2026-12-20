@@ -1,0 +1,38 @@
+{
+  "generated": {
+    "destinations.csv": "b22afa5a702b4683bb8b7eb806a7c8521407d599c97aaceaea39548cfd3f041c",
+    "features.csv": "8b25a12d953b8c8c89c702c67c7d3b56c729ac68da7f690d39e6440d4ccee642",
+    "roster.csv": "20b0187935097b9783db2ace6bc1a245cf482e94f37d84e60d2b2750e852d853",
+    "test.csv": "c6ec5620a341d341502cd6ee297213d9fabaade546111ac97611fdf7c2a52e63",
+    "test_origins.csv": "5b91688a322413ac69a24a5197a4d2372a70ff0f0e0b020a27bb80fd2288d54d",
+    "train.csv": "0504f7d9d2ba98fcba7463d5d89b809683da3895ba5037534a62c9e6dfbc72c6",
+    "train_origins.csv": "d20440c062b3702463fb6c108a4506442838f61b759e5298037027e8580c4648",
+    "val.csv": "332a48f4ae85251d2d6e9cbd500087c503a007551f2cc2f07eef034ae296aea2",
+    "val_origins.csv": "80651640641bdb3ad730034fc56848b98d2fd1a42f7023d7ebec61211c763e7a"
+  },
+  "geography": {
+    "12": "1e93c4ef0ee91760af09644481957f67cef70f69705ce8689ea8c17fb564a3a3",
+    "36": "7f10d55442dc2fd004f01e7ceb74624f15c3c4d13057a652beb488e1c76849cc",
+    "48": "53c1ee024a26d44179a31826a31c254e3c326edc9b9219df48f8dc48a84a2250"
+  },
+  "input": {
+    "FL_facility.csv": "58815d4fa01ebf09929fd6bd9334011a50681398860d07dbc6a83b1921f4b6a0",
+    "FL_road.csv": "b3531719a853b3075732debeef56f16cad6101f88ec3d93ba55df0d66790e1a2",
+    "NY_facility.csv": "079fe588d1c3e6d18c8b64db9ffef641de915a3d1dd8bf914bb11b155d6324a1",
+    "NY_road.csv": "ec530ae68eb165d80e4af177a9ea9d01de648ffdebd8e5204b140ec7e69a724c",
+    "TX_facility.csv": "55c0d664e3368c4528eb8c55cea10048e04a3dad362a4c42c58a965fffc3eb45",
+    "TX_road.csv": "02767f563d5a604d95f637d55a3a48f935fd74986abaff089327eb2897e9d7c2",
+    "jan_tiger_alt.csv": "ceede15007db9cd95dc32292a6be0e5a90d7f8ec4b22e4dfdeb58ca406f9b68d",
+    "pop2010_corrected.csv": "1a7b4d2c5024cee75e07e686715b1cb02372be8e6537b90fda10e1650cfebb05",
+    "population.csv": "9c6c3c977faa41d32928208294194b70b7ad48554000b4e061bfcd87466668a6"
+  },
+  "split": {
+    "cells.csv": "0a43f741bc2f76a703a59ce908a42073df0d8a6326dadf0a7231578cbca81ce4",
+    "split.csv": "09a63d0e5f3a754fd187bdbb0ff5ce9e2576f968dda06f6daf1ffbb1e736b06d"
+  },
+  "week": {
+    "FL": "0d6d4c2333b6f0c104a8cdde97aef58a112f4a1e6ea2e7b86f1e7c18880ccef1",
+    "NY": "ed6aab502f08e339f758eed9cf7b26ed02cc39bcc4b1aaead8fb6a956b58481e",
+    "TX": "a6f82da169e5b4e1252e06d4cafa36cb412ac37b636e74f092cc340b4b181993"
+  }
+}
