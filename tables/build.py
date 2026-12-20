@@ -27,9 +27,14 @@ def output(i,rows):
             if isinstance(b,str):assert a==b
             else:assert math.isclose(float(a),float(b),rel_tol=1e-11,abs_tol=1e-20),(a,b)
     with (here/f'table{i}.csv').open('w',encoding='utf8',newline='') as f:
-        w=csv.writer(f,lineterminator='\\n')
+        w=csv.writer(f,lineterminator='\n')
         w.writerow(header)
         w.writerows(rows)
+    # Check the actual CSV, including record boundaries and quoted fields.
+    with (here/f'table{i}.csv').open(encoding='utf8', newline='') as saved:
+        parsed = list(csv.reader(saved, strict=True))
+    if parsed != [header] + [list(map(str, row)) for row in rows]:
+        raise ValueError(f'Table {i} CSV round-trip mismatch')
 
 labels={'NY':'纽约州','FL':'佛罗里达州','TX':'得克萨斯州','ALL':'合计'}
 t1=[]
