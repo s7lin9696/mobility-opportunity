@@ -1,0 +1,5 @@
+metric,quantity,reference,max_error,upper_3sig,attaining_worker_trials
+p_error,起讫点对选择概率,单机参考概率,3.4416913763379853E-15,3.45E-15,8
+flow_error,起讫点对估计流量,单机参考流量,6.002665031701326E-11,6.01E-11,24
+row_p_error,各起点的选择概率之和,1,1.7763568394002505E-15,1.78E-15,8
+row_flow_error,各起点的估计流量之和,给定的起点流出总量,8.731149137020111E-11,8.74E-11,8

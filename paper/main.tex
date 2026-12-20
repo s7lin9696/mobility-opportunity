@@ -1,0 +1,40 @@
+\documentclass[10pt,a4paper,journal]{IEEEtran}
+% Course Chinese template (BUPT), full text for academic review.
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage{xeCJK}
+\usepackage[a4paper,top=19mm,bottom=25mm,left=20mm,right=20mm,columnsep=4.2mm]{geometry}
+\input{../tables/style.tex}
+\setmainfont{Times New Roman}
+\setCJKmainfont[BoldFont=Songti SC Bold]{Songti SC}
+\pagestyle{empty}
+\setlength{\parindent}{20bp}
+\setlength{\columnsep}{4.2mm}
+\setlength{\floatsep}{7bp}
+\setlength{\textfloatsep}{10bp}
+\setlength{\dbltextfloatsep}{10bp}
+\setlength{\intextsep}{9bp}
+\renewcommand{\dbltopfraction}{.82}
+\renewcommand{\topfraction}{.82}
+\renewcommand{\textfraction}{.12}
+\raggedbottom
+\emergencystretch=1.2em
+\makeatletter
+\renewcommand{\thesection}{\ifcase\value{section}\or 一\or 二\or 三\or 四\or 五\fi}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+\def\dotsection{}\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname\ifcsname dot#1\endcsname ．\else\hspace{.5em}\fi}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{9bp}{3bp}{\centering\bfseries\fontsize{11bp}{14bp}\selectfont}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{7.5bp}{3bp}{\bfseries\fontsize{10bp}{13bp}\selectfont}}
+\makeatother
+\newcounter{langcount}
+\renewenvironment{abstract}{\stepcounter{langcount}\par\begingroup\fontsize{9.5bp}{12bp}\selectfont\noindent\textbf{\ifnum\value{langcount}=1 摘要：\else Abstract---\enspace\fi}\ignorespaces}{\par\endgroup}
+\renewenvironment{IEEEkeywords}{\par\smallskip\begingroup\fontsize{9.5bp}{12bp}\selectfont\noindent\textbf{\ifnum\value{langcount}=1 关键词：\else Index Terms---\enspace\fi}\ignorespaces}{\par\endgroup}
+\renewcommand{\refname}{参考文献}
+\newcommand{\HeadLine}[1]{\par{\centering\fontsize{9bp}{11.5bp}\selectfont #1\par}}
+\newcommand{\FootLine}[1]{\par\vspace{2bp}{\fontsize{8bp}{10.2bp}\selectfont\noindent 注\enspace #1\par}}
+\input{inserts.tex}
+\begin{document}
+\twocolumn[{\centering\fontsize{24bp}{30bp}\selectfont\bfseries 大规模人口流动估计中的\\空间机会建模与分布式计算\par\vspace{12bp}}]
+\fontsize{10bp}{12.65bp}\selectfont
+\input{part1}
+\input{part2}
+\end{document}

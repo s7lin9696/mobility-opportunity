@@ -1,0 +1,29 @@
+\newcommand{\InsertFigure}[1]{\csname insertF#1\endcsname}
+\newcommand{\InsertTable}[1]{\csname insertT#1\endcsname}
+\expandafter\def\csname insertF1\endcsname{\begin{figure}[!htb]%
+\noindent\includegraphics[width=\linewidth]{../figures/figure1.pdf}\par\vspace{3bp}\HeadLine{图\,1\enspace 三州普查区代表点与示例起点的候选范围}
+\end{figure}}
+\expandafter\def\csname insertF2\endcsname{\begin{figure}[!htb]%
+\noindent\includegraphics[width=\linewidth]{../figures/figure2.pdf}\par\vspace{3bp}\HeadLine{图\,2\enspace 专家独立归一化与起点条件门控}
+\end{figure}}
+\expandafter\def\csname insertF3\endcsname{\begin{figure}[!htb]%
+\noindent\includegraphics[width=\linewidth]{../figures/figure3.pdf}\par\vspace{3bp}\HeadLine{图\,3\enspace 整行分片及双节点推理中的控制通信}
+\end{figure}}
+\expandafter\def\csname insertF4\endcsname{\begin{figure*}[!tb]%
+\noindent\includegraphics[width=\linewidth]{../figures/figure4.pdf}\par\vspace{3bp}\HeadLine{图\,4\enspace 近邻候选区数量、专家距离响应与门控权重}\FootLine{A中横线表示州内空间网格配对重抽样得到的95\%区间。B为各专家的目的地选择概率在不同距离区间的分布，未乘门控权重。C为两组起点的平均门控权重。B和C均按起点的州内对外流动总量加权，再对三个随机种子的结果取算术平均。各州不同随机种子下的专家对应关系在验证集上确定。}
+\end{figure*}}
+\expandafter\def\csname insertF5\endcsname{\begin{figure*}[!tb]%
+\noindent\includegraphics[width=\linewidth]{../figures/figure5.pdf}\par\vspace{3bp}\HeadLine{图\,5\enspace 四种工作规模下的吞吐量与配对加速比}\FootLine{A为每秒处理的候选起讫点对数。B分别以S1、S2和P2为参照，虚线表示两方案耗时相同。按单节点参照方案所在主机分层，在每台主机对应的4轮配对记录中有放回抽取4轮，以配对加速比中位数的重抽样分布计算95\%区间。横轴的32和256表示得克萨斯州验证起点数，三州和全州分别表示三州完整验证任务与得克萨斯州全州压力测试。}
+\end{figure*}}
+\expandafter\def\csname insertT1\endcsname{\begin{table*}[!tb]%
+\HeadLine{表\,1\enspace 研究区域及人口流动数据基本情况}\vspace{3bp}\noindent\input{../tables/table1.tex}\par\FootLine{候选点对为州内不同普查区之间的有向组合。正流量点对指数据集中人口流量估计值大于零的候选点对。估计人口流量合计为相应范围内pop\_flows字段之和。}
+\end{table*}}
+\expandafter\def\csname insertT2\endcsname{\begin{table*}[!tb]%
+\HeadLine{表\,2\enspace 三州空间留出测试的流量估计结果}\vspace{3bp}\noindent\input{../tables/table2.tex}\par\FootLine{$\Delta$CPC为各模型的三州合并CPC与轻量DG之差，按未舍入的结果计算。CPC越高、NLL越低，表明相应指标下的估计表现越好。除MFG外，表中各项均为三个随机种子的平均结果。}
+\end{table*}}
+\expandafter\def\csname insertT3\endcsname{\begin{table*}[!tb]%
+\HeadLine{表\,3\enspace 不同进程布局下的端到端执行时间中位数（s）}\vspace{3bp}\noindent\input{../tables/table3.tex}\par\FootLine{配置依次为节点数、每节点工作进程数和每进程算子线程数。表中列出各方案8轮端到端耗时的中位数。正文中的加速比按式（18）逐轮计算耗时之比后取中位数，直接将表中两项耗时相除所得结果可能与之不同。}
+\end{table*}}
+\expandafter\def\csname insertT4\endcsname{\begin{table}[!tb]%
+\HeadLine{表\,4\enspace 双节点方案D1的数值一致性检验}\vspace{3bp}\noindent\input{../tables/table4.tex}\par\FootLine{每种任务规模运行8轮。各项误差均取四种任务规模下两节点全部正式轮次的最大值，向上保留三位有效数字。}
+\end{table}}
