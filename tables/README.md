@@ -1,8 +1,8 @@
-# 论文三线表与数值复核
+# 统计表与计算方法
 
 [全文](../paper/main.pdf) · [制图](../figures/README.md) · [表注原文](../paper/captions.json) · [计算程序](build.py) · [排版样式](style.tex)
 
-| 表 | 可复算数据 | 排版源文件 | 独立成图 |
+| 表 | 可复算数据 | 排版源文件 | 单表 PDF |
 |---|---|---|---|
 | 1　研究区域及人口流动数据基本情况 | [CSV](table1.csv) | [LaTeX](table1.tex) | [PDF](table1.pdf) |
 | 2　三州空间留出测试的流量估计结果 | [CSV](table2.csv) | [LaTeX](table2.tex) | [PDF](table2.pdf) |

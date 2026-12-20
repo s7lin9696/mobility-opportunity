@@ -7,7 +7,7 @@
 |1|Stouffer (1940), [Intervening Opportunities](https://doi.org/10.2307/2084520)|介入机会|
 |2|Simini et al. (2012), [A universal model for mobility and migration patterns](https://www.nature.com/articles/nature10856)|辐射模型|
 |3|Noulas et al. (2012), [A tale of many cities](https://doi.org/10.1371/journal.pone.0037027)|目的地排名|
-|4|Simini et al. (2021), [A Deep Gravity model for mobility flows generation](https://doi.org/10.1038/s41467-021-26752-4) · [配套代码](https://github.com/scikit-mobility/DeepGravity)|神经引力模型和图形表达。本文轻量 DG 的具体输入和训练见[参数说明](models.md)。|
+|4|Simini et al. (2021), [A Deep Gravity model for mobility flows generation](https://doi.org/10.1038/s41467-021-26752-4) · [配套代码](https://github.com/scikit-mobility/DeepGravity)|神经引力模型。本文轻量 DG 的具体输入和训练见[参数说明](models.md)。|
 |5|Liu et al. (2026), [OpFlow](https://arxiv.org/abs/2607.03200)|相关工作，未列入八模型实验|
 |6|Jacobs et al. (1991), [Adaptive mixtures of local experts](https://doi.org/10.1162/neco.1991.3.1.79)|混合专家与条件门控|
 |7|Milakov & Gimelshein (2018), [Online normalizer calculation for softmax](https://arxiv.org/abs/1805.02867)|稳定归一化|
@@ -16,4 +16,4 @@
 
 地理名册使用 [U.S. Census Bureau 2019 TIGER/Line](https://www2.census.gov/geo/tiger/TIGER2019/TRACT/)。地图为普查区内部代表点投影，人口为 2010 年历史代理。道路和设施派生自 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 的历史快照，参见 [ODbL](https://opendatacommons.org/licenses/odbl/1-0/)。数据版本、必要分表、获取方式、人口校正及已知限制见[数据说明](../data/README.md)。
 
-本仓库没有附加授予第三方数据、字体或软件的再分发权。使用者应依据原始发布者的条款取得所需数据和软件。未随库分发受限原料、拟合权重及任务输入包。
+本仓库没有附加授予第三方数据、字体或软件的再分发权。使用者应依据原始发布者的条款取得所需数据和软件。受限原始数据、拟合权重及推理输入包未随库分发。

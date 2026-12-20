@@ -4,7 +4,7 @@
 
 ## 先在本机验证
 
-在仓库根目录按首页安装环境。下面的示例自行生成三州小样本并拟合参数，不依赖外部下载。各次运行使用新的输出目录。若已完成模型文档的合成训练，可跳过数据生成和拟合两条命令。
+在仓库根目录执行 `python -m pip install -r requirements.txt` 安装含 PyTorch 的[完整依赖](../requirements.txt)。下文另列原双节点实验的环境版本，与本机示例所用版本有别。下面的示例自行生成三州小样本并拟合参数，不依赖外部下载。各次运行使用新的输出目录。若已完成模型文档的合成训练，可跳过数据生成和拟合两条命令。
 
 ```bash
 python -m unittest discover -s tests -p test_distributed.py -v
@@ -55,7 +55,7 @@ python -m src.distributed cluster --job runs/job.npz --out runs/paired --full
 python -m src.distributed collect --out runs/paired
 ```
 
-[合并程序](../src/distributed/summary.py)核对两端是否完整退出、软件与包摘要、排程、逐轮回执、键数、输出长度和四项误差，生成 `summary.csv`。已存在同名运行回执时启动程序会拒绝覆盖。正式双端运行产生 14 次预热、224 次正式记录，另含独立校准。文件中的 `mode` 区分启动方式，不能单凭 `cluster` 字样证明两个进程位于不同物理宿主。复现实验需另核对资源池和机器信息。
+[合并程序](../src/distributed/summary.py)核对回执完整性、子进程退出码、源代码与输入摘要、排程、逐轮回执、键数、输出长度及四项误差，生成 `summary.csv`。`child_exit` 只记录子进程退出码。两端主进程的退出状态和 Python、PyTorch、NumPy 的版本须分别记录与核对。已存在同名运行回执时启动程序会拒绝覆盖。正式双端运行产生 14 次预热、224 次正式记录，另含独立校准。文件中的 `mode` 区分启动方式，不能单凭 `cluster` 字样证明两个进程位于不同物理宿主。复现实验需另核对资源池和机器信息。
 
 ## 算法与复杂度
 

@@ -48,7 +48,7 @@ G="$D/tiger"
 
 手工下载时，周表允许官方文件名 `weekly_ct2ct_2019_01_07_0.csv` 至 `…_19.csv`，也允许改名为 `0.csv` 至 `19.csv`。可保留 gzip 压缩并追加 `.gz`。验证使用解压后的原始字节，不能重写 CSV。地理文件取自 [2019 TIGER/Line 普查区目录](https://www2.census.gov/geo/tiger/TIGER2019/TRACT/)，程序直接读取三个 ZIP 内的同名 DBF，也可在同一目录放解压后的 DBF。若无法取得 ZIP，可把 `G` 改为授权历史名册 CSV 文件名，列要求见下文。只接受规范化后与冻结地理属性一致的版本。
 
-可选的中间检查会保存三份州内异区表，方便重复核验时跳过全国扫描。输出目录须尚不存在。后面的构建命令中将 `--week "$D/week"` 换成 `--states "$D/states"` 即可复用。
+可选的中间输出会保存三份州内异区表，方便重复核验时跳过全国扫描。输出目录须尚不存在。后面的构建命令中将 `--week "$D/week"` 换成 `--states "$D/states"` 即可复用。
 
 ```sh
 python3 -B data/geods.py "$D/week" --extract "$D/states"
@@ -75,7 +75,7 @@ python3 -B data/features.py --geography "$G" --osm "$D/osm" \
 
 人口为 2010 年的历史代理。按 [Census 地理变更记录](https://www.census.gov/programs-surveys/acs/technical-documentation/table-and-geography-changes/2011/geography-changes.html)和[技术勘误](https://www2.census.gov/census_2010/08-SF1_Congressional_Districts_116/0CD116_TechnicalDocumentation.pdf#page=267)，对纽约州 Madison 与 Oneida 的 12 个区号作对应转换，并将 Oneida 的 41 人从 230 区调整至 249 区。校正保持总人口不变。零人口区保留在候选中。道路与设施的表内零值只能说明该分表未计入相应数量，无法据此区分真实不存在和地图覆盖不足。
 
-### 4. 构建与验收
+### 4. 预处理与一致性检验
 
 ```sh
 python3 -B data/prepare.py build --week "$D/week" --geography "$G" \
@@ -83,7 +83,7 @@ python3 -B data/prepare.py build --week "$D/week" --geography "$G" \
 python3 -B data/prepare.py verify "$D/model-data"
 ```
 
-已有完整数据时可直接将 `verify` 后的目录换成自己的数据目录。验收通过应显示 `9/9`。输出目录包含下列九份 CSV，以及用于对照本目录的 `evidence/cells.csv` 和 `evidence/split.csv`。新构建仅在核验成功后写入最终目录，不覆盖旧结果。除核对数据来源和完整性外，程序不使用任何模型表现选择样本。
+已有完整数据时可直接将 `verify` 后的目录换成自己的数据目录。九份文件全部匹配时显示 `9/9`。输出目录包含下列九份 CSV，以及用于对照本目录的 `evidence/cells.csv` 和 `evidence/split.csv`。新构建仅在核验成功后写入最终目录，不覆盖旧结果。除核对数据来源和完整性外，程序不使用任何模型表现选择样本。
 
 ## 数据字典
 
@@ -107,7 +107,7 @@ python3 -B data/prepare.py verify "$D/model-data"
 
 ## 划分与核验依据
 
-1. [分片扫描](geods.py)以解压长度、Git 对象标识和 SHA-256 验收 20 片，共 1,097,653,853 字节、8,681,802 个唯一有向键。整周 73,539 个起点中有 19 个分布在多片，须跨片合并后再算完整总量。筛到三州内异区有 1,938,102 个发布键，排除 77 个涉及纯水域的发布零值。各州中间摘要只对排序后的数据行计算，排除表头与压缩元数据。
+1. [分片扫描](geods.py)以解压长度、Git 对象标识和 SHA-256 校验 20 片，共 1,097,653,853 字节、8,681,802 个唯一有向键。整周 73,539 个起点中有 19 个分布在多片，须跨片合并后再算完整总量。筛到三州内异区有 1,938,102 个发布键，排除 77 个涉及纯水域的发布零值。各州中间摘要只对排序后的数据行计算，排除表头与压缩元数据。
 2. [地理筛选与空间划分](prepare.py)按州对 `GEOID,ALAND,AWATER,INTPTLAT,INTPTLON` 排序，坐标保持七位小数，按无表头、LF 结尾记录核验。2019 年版地理资料晚于观测周，适用于事后估计。[NHGIS 地理镜像](https://www.arcgis.com/home/item.html?id=78db9926b4864fcea98ef3689ccd280b)与三州全部有陆地区的键、面积和内部点一致。佛州仍有 38 个排除的纯水域键未获独立逐项确认。正式构建使用已核验的历史属性表，未证明镜像与 Census 原始 ZIP 在文件层面相同。
 3. 将 NAD83 内部点投影到 EPSG:5070，以两轴坐标除以 25,000 后分别向下取整，网格键为州和 `x_y`。按州、按网格内区数分五层（1、2–3、4–7、8–15、16 以上），五个事先检查过的得州网格固定训练。每州以种子 20261220 在各层整块打乱 600 次，以区数比例对 70%、10%、20% 的平方偏差和最小选择划分。未按人口联合分层。程序核对 1,173 个州内网格的分配与数量。
 4. `split.csv` 中 `blocks,origins,share,positive_origins` 分别表示网格数、起点数、州内起点占比及正流出起点数。`pairs,positive,explicit_zero,unpublished,flow` 分别表示全候选数、正值键、发布零值键、未发布键和估计流量合计。任一分组的候选规模为该组起点数乘以州内合格区数减一。模型质量评价只使用正流出起点，完整分组的规模统计保留零流出起点。

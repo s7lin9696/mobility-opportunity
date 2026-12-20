@@ -9,7 +9,7 @@
 | 需要的量 | 数据与使用方法 |
 |---|---|
 | 模型预测表现 | [scores.csv](scores.csv) 按州、模型、种子排列。MFG 的 0 是确定性拟合占位。合并时按流量 `mass` 加权 `cpc`、`nll`，按起点数 `n` 加权 `macro`，最后对种子平均。[任意模型比较](../examples/compare.py) |
-| 近邻分组与空间块 | [groups.csv](groups.csv) 包含起点数、涉及块数及流量份额。[test_blocks.csv](test_blocks.csv) 列出各州留出块规模。组名表示 10 km 内的其他候选区数量。0–10 和 11+ 是合并组，不能与细组累加。同一块可跨组。 |
+| 近邻分组与空间块 | [groups.csv](groups.csv) 包含起点数、涉及块数及流量份额。[test_blocks.csv](test_blocks.csv) 列出各州留出块规模。组名表示 10 km 内的其他候选区数量。0–10 和 11+ 是合并组，不能与细组累加。同一块可跨组。全部 232 个测试块中，231 个含有正流出起点。空间重抽样仍以全部 232 个块为抽样框。 |
 | 配对差与区间 | [contrasts.csv](contrasts.csv) 中 `contrast` 按左减右，`estimate` 为点估计。`q025`、`q975` 是州内空间块配对重抽样分位数，`usable` 为有效次数。[paired.csv](paired.csv) 提供三州合并 SO-3 相对 DG 的 CPC 差，编号 0 为原样本，其后为 5,000 次配对抽样。 |
 | 专家分化 | [alignment.csv](alignment.csv) 为验证集匹配编号。[expert_seeds.csv](expert_seeds.csv) 的三个距离段在各专家内部加总为 1，`gate` 为起点门控均值。[bands.csv](bands.csv) 给出跨种子均值、标准差和空间区间。[匹配与加权](../docs/experts.md) |
 

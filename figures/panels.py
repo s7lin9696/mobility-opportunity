@@ -134,7 +134,7 @@ def fig3():
     save(3)
 # Style reference: Simini et al. (2021), scikit-mobility/DeepGravity
 # 8693536dac5046f7c484711b3665d73610d83e4b/plots.ipynb, decile plots.
-# Preserve marker and grid conventions. NO decile aggregation or SD bars.
+# Intervals use paired resampling in the study groups.
 def frame(left,top,width,height):
     ax=f.add_axes([left/W,1-(top+height)/H,width/W,height/H])
     ax.tick_params(labelsize=7.8,length=2.8,pad=3,width=.65)

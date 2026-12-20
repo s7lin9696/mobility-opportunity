@@ -7,16 +7,19 @@ from matplotlib import font_manager as fm
 from matplotlib.ft2font import FT2Font
 
 def cjk_font(path=None):
-    candidates = [path] if path else ['/System/Library/Fonts/STHeiti Medium.ttc']+[
-        item.fname for item in fm.fontManager.ttflist
-        if any(token in item.name for token in
+    # Resolve installed font files through Matplotlib on each platform.
+    faces = sorted(fm.fontManager.ttflist,
+                   key=lambda f: (Path(f.fname).name != 'STHeiti Medium.ttc', f.fname))
+    candidates = [path] if path else [
+        item.fname for item in faces
+        if Path(item.fname).name == 'STHeiti Medium.ttc' or any(token in item.name for token in
                ('Noto Sans CJK','Source Han Sans','Microsoft YaHei','SimHei','PingFang','WenQuanYi','Songti','Heiti'))]
     for file in candidates:
         if file and Path(file).is_file():
             cmap=FT2Font(str(file)).get_charmap()
             if all(ord(c) in cmap for c in '权重数量流量分片距离起点专家'):
                 return str(file)
-    raise SystemExit('No CJK font. Use --font /path/to/font.ttf or set PAPER_CJK.')
+    raise SystemExit('No CJK font. Use --font FONT_FILE or set PAPER_CJK.')
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

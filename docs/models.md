@@ -4,7 +4,7 @@
 
 ## 先用合成数据跑通
 
-在仓库根目录运行。所有输出目录均须尚不存在。示例为每州 48 个虚拟普查区，包含零人口、零流出、已发布零值和未发布路线，仅用于检查程序。模型按州独立训练。
+在仓库根目录执行 `python -m pip install -r requirements.txt` 安装[完整依赖](../requirements.txt)。所有输出目录均须尚不存在。示例为每州 48 个虚拟普查区，包含零人口、零流出、已发布零值和未发布路线，仅用于检查程序。模型按州独立训练。
 
 ```sh
 python -m src.models synthetic --out runs/demo/data
